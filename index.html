@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator</title>
+</head>
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        font-family: sans-serif;
+        gap: 10px;
+    }
+    .main {
+        color: white;
+        background-color: violet;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+    }
+    button {
+        background-color: violet;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+    }
+    input {
+        width: min-content;
+        padding: 0.7em;
+        border-radius: 5px;
+        border: 2px solid black;
+    }
+    .gen {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+    }
+    p {
+        padding: 20px   ;
+    }
+</style>
+<body>
+    <div class="main">
+        <h1>Lorem Ipsum Generator</h1>
+    </div>
+    <div class="gen">
+        <input type="number">
+        <button class="gen-btn">Generate</button>
+        <button class="copy-btn">Copy</button>
+    </div>
+    <p></p>
+    <script>
+        const genBtn = document.querySelector('.gen-btn')
+        const copyBtn = document.querySelector('.copy-btn')
+        const p = document.querySelector('p')
+
+        let options = {
+            method: 'GET',
+            headers: {
+                'x-api-key': '54W5JOhCqSUO4F2nmY0etLOOY3qXQPDK34n177k2'
+            }
+        }
+
+        let url = 'https://api.api-ninjas.com/v1/loremipsum'
+
+        let generateLorem = () => {
+            let inputNumber = document.querySelector('input').value
+            let finalUrl = url + '?paragraphs=' + inputNumber
+            fetch(finalUrl, options)
+            .then((res) => res.json())
+            .then((data) => {
+                console.log(data)
+                p.textContent = data.text
+            })
+        }
+
+        genBtn.addEventListener('click', generateLorem)
+
+        copyBtn.addEventListener('click', function() {
+            navigator.clipboard.writeText(p.textContent)
+            alert('Text copied to clipboard')
+        })
+    </script>
+</body>
+</html>
